@@ -12,7 +12,38 @@ class SHLhockeyscout:
             if player_name == player["info"]["fullName"]:
                 return player
 
+        return None
 
-            
 
-        
+    def show_players(self, ):
+        players = []
+        for player in self.get_players():
+            players.append({
+                "name":player["info"]["fullName"],
+                "team":player["info"]["team"]["name"],
+                "points":player["TP"]
+})
+        return players
+
+
+
+
+    def show_player(self, player_name):
+        player = self.find_player(player_name)
+        return player
+
+
+    def get_player_stats(self, player_name):
+        player = self.find_player(player_name)
+        stats = {}
+        if player is None:
+            return None
+        stats["name"] = player["info"]["fullName"]
+        stats["team"] = player["info"]["team"]["name"]
+        stats["games"] = player["GP"]
+        stats["plus_minus"] = player["PlusMinus"]
+        stats["goals"] = player["G"]
+        stats["assists"] = player["A"]
+        stats["points"] = player["TP"]
+        stats["toi"] = player["TOI_GP"]
+        return stats
