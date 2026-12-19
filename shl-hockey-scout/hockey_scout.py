@@ -47,3 +47,17 @@ class SHLhockeyscout:
         stats["points"] = player["TP"]
         stats["toi"] = player["TOI_GP"]
         return stats
+
+    def display_player_stats(self, player_name):
+        stats =self.get_player_stats(player_name)
+        if stats is None:
+            return None
+        print("===Spelarprofil===")
+        print(f"Namn: {stats["name"]}")
+        print(f"Lag: {stats["team"]}")
+        print(f"Antal matcher: {stats["games"]}")
+        print(f"Mål: {stats["goals"]}")
+        print(f"Assist: {stats["assists"]}")
+        print(f"Poäng: {stats["points"]}")
+        print(f"Istid per match: {stats["toi"]}")
+        print(f"+-: {stats["plus_minus"]}")
